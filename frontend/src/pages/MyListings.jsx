@@ -18,14 +18,11 @@ function MyListings() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/products/my",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await axios.get("/api/products/my", {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       setProducts(response.data.products || []);
     } catch (err) {
@@ -49,7 +46,7 @@ function MyListings() {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/products/${product._id}/status`,
+        `/api/products/${product._id}/status`,
         { status: newStatus },
         {
           headers: {
@@ -77,7 +74,7 @@ function MyListings() {
     if (!confirmed) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/products/${productId}`, {
+      await axios.delete(`/api/products/${productId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

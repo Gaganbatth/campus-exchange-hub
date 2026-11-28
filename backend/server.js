@@ -4,7 +4,9 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 require("dotenv").config();
 
 const express = require("express");
-const cors = require("cors");
+const path = require("path");
+const fs = require("fs");
+
 const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
@@ -14,7 +16,6 @@ const productRoutes = require("./routes/productRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
 app.use(express.json());
 
 // Authentication Routes
@@ -26,10 +27,31 @@ app.use("/api/cloudinary", cloudinaryRoutes);
 // Product Routes
 app.use("/api/products", productRoutes);
 
-// Test route
-app.get("/", (req, res) => {
-  res.send("Campus Exchange Hub Backend is Running!");
+// Handle unknown API routes
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    message: "API route not found",
+  });
 });
+
+// Frontend build directory
+const frontendPath = path.join(__dirname, "../frontend/dist");
+const frontendIndex = path.join(frontendPath, "index.html");
+
+// Serve React frontend if production build exists
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendPath));
+
+  // React Router fallback (Express 5 syntax)
+  app.get("/{*splat}", (req, res) => {
+    res.sendFile(frontendIndex);
+  });
+} else {
+  // Local backend testing without a frontend build
+  app.get("/", (req, res) => {
+    res.send("Campus Exchange Hub Backend is Running!");
+  });
+}
 
 // Start server after connecting to MongoDB
 const startServer = async () => {

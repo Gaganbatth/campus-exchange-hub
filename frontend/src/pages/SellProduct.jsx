@@ -47,9 +47,7 @@ function SellProduct() {
       try {
         setFetchingProduct(true);
 
-        const response = await axios.get(
-          `http://localhost:5000/api/products/${id}`,
-        );
+        const response = await axios.get(`/api/products/${id}`);
 
         const product = response.data.product;
 
@@ -183,30 +181,22 @@ function SellProduct() {
 
       if (isEdit) {
         // Update existing product
-        const response = await axios.put(
-          `http://localhost:5000/api/products/${id}`,
-          productData,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await axios.put(`/api/products/${id}`, productData, {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         toast.success(response.data.message || "Product updated successfully!");
 
         navigate("/mylistings");
       } else {
         // Add new product
-        const response = await axios.post(
-          "http://localhost:5000/api/products",
-          productData,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await axios.post("/api/products", productData, {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         toast.success(response.data.message || "Product listed successfully!");
 

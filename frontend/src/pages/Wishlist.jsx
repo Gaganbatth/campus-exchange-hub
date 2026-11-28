@@ -17,14 +17,11 @@ function Wishlist() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/products/wishlist",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await axios.get("/api/products/wishlist", {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       setProducts(response.data.products || []);
     } catch (err) {
@@ -46,7 +43,7 @@ function Wishlist() {
   const removeFromWishlist = async (productId) => {
     try {
       await axios.post(
-        `http://localhost:5000/api/products/${productId}/wishlist`,
+        `/api/products/${productId}/wishlist`,
         {},
         {
           headers: {

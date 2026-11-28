@@ -45,7 +45,7 @@ function FeaturedProducts({ searchQuery, selectedCategory }) {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/products");
+        const response = await axios.get("/api/products");
 
         setProducts(response.data.products || []);
       } catch (err) {
@@ -68,14 +68,11 @@ function FeaturedProducts({ searchQuery, selectedCategory }) {
       }
 
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/products/wishlist",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+        const response = await axios.get("/api/products/wishlist", {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
-        );
+        });
 
         setWishlistIds(
           (response.data.products || []).map((product) => product._id),
@@ -102,7 +99,7 @@ function FeaturedProducts({ searchQuery, selectedCategory }) {
 
     try {
       const response = await axios.post(
-        `http://localhost:5000/api/products/${productId}/wishlist`,
+        `/api/products/${productId}/wishlist`,
         {},
         {
           headers: {

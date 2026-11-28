@@ -33,10 +33,7 @@ function Login() {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        formData,
-      );
+      const response = await axios.post("/api/auth/login", formData);
 
       // Save user and token through AuthContext
       login(response.data.user, response.data.token);
