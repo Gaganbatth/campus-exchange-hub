@@ -1,0 +1,165 @@
+/* Navbar */
+.navbar {
+  width: 100%;
+  background: #2861e9;
+  color: #ffffff;
+  padding: 12px 0;
+  position: relative;
+  z-index: 100;
+}
+
+.navbar-container {
+  width: 92%;
+  max-width: 1600px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.navbar-logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: #172b8f;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.75;
+}
+
+/* User Actions */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-greeting {
+  background: #f0f4ff;
+  color: #2861e9;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  background: #f04444;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #dc3030;
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 1050px) {
+  .navbar-container {
+    width: 95%;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 16px;
+  }
+
+  .user-greeting {
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar-container {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-actions {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 0 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+@media (max-width: 450px) {
+  .navbar-logo {
+    font-size: 19px;
+  }
+}
+/* Font size adjustments to match the original design */
+
+.navbar-logo {
+  font-size: 24px;
+}
+
+.nav-links a {
+  font-size: 18px;
+}
+
+.navbar-actions a {
+  font-size: 15px;
+}
+
+.user-greeting {
+  font-size: 15px;
+}
+
+.logout-btn {
+  font-size: 14px;
+}
